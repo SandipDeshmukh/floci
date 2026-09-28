@@ -1,0 +1,10 @@
+# Floci persisted state — never commit
+data/
+
+# Upstream Floci source clone (its own git repo, used for docs reference)
+floci/
+
+node_modules/
+dist/
+.env
+.DS_Store

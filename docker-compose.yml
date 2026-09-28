@@ -1,0 +1,8 @@
+services:
+  floci:
+    image: floci/floci:latest   # hectorvent/floci is the old, unmaintained image
+    ports:
+      - "4566:4566"
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock   # needed for Lambda and other container-backed services
