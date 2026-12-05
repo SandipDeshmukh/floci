@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // Node runs the .ts files directly, so imports name the .ts file and tsc only type-checks
+    "allowImportingTsExtensions": true,
+    // Only TypeScript syntax that Node's type stripping can remove (no enums, namespaces, parameter properties)
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts"]
+}

@@ -1,0 +1,63 @@
+# CI for 06-projects/00-ec2-hello-express: type-check, then run the integration tests against Floci.
+name: ec2-hello-express CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "06-projects/00-ec2-hello-express/**"
+      - ".github/workflows/ec2-hello-express.yml"
+  pull_request:
+    paths:
+      - "06-projects/00-ec2-hello-express/**"
+      - ".github/workflows/ec2-hello-express.yml"
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Floci runs as a service container next to the job. GitHub waits for the image's
+    # built-in health check before running the steps. S3 runs inside Floci itself,
+    # so no Docker socket mount is needed (Lambda, EC2 or CodeBuild would need one).
+    services:
+      floci:
+        image: floci/floci:latest
+        ports:
+          - 4566:4566
+
+    # Fake credentials and the local endpoint. src/aws.ts refuses any non-local endpoint.
+    env:
+      AWS_ENDPOINT_URL: http://localhost:4566
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+
+    defaults:
+      run:
+        working-directory: 06-projects/00-ec2-hello-express
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 06-projects/00-ec2-hello-express/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Check Floci is up
+        run: curl -fsS http://localhost:4566/_floci/health
+
+      - name: Integration tests against Floci
+        run: npm test

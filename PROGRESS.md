@@ -1,12 +1,12 @@
 # Progress
 
-**Current position:** Phase 0 — Getting Started / lab scaffolded, Floci not yet started
-**Last session:** 2026-09-28 — [journal/2026-09-28-getting-started.md](journal/2026-09-28-getting-started.md)
+**Current position:** Phase 0 — Getting Started / next: first S3/SQS/DynamoDB CLI calls (detours: EC2, CI pipeline)
+**Last session:** 2026-12-06 — [journal/2026-12-06-github-actions-ci.md](journal/2026-12-06-github-actions-ci.md)
 
 ## Phase 0 — Getting Started
 - [x] Lab repo scaffolded (folders, compose file, shared client config)
-- [ ] Floci running via Docker Compose
-- [ ] Env vars configured
+- [x] Floci running via Docker Compose
+- [x] Env vars configured
 - [ ] First S3/SQS/DynamoDB CLI calls
 - [ ] Understand port 4566 and default account ID `000000000000`
 
@@ -51,4 +51,5 @@
 - [ ] Scheduled jobs (EventBridge → Lambda)
 
 ## Roadmap deviations
-- (none yet)
+- 2026-12-06: jumped ahead to Phase 5: GitHub Actions CI testing the Express app against a Floci service container (`.github/workflows/ec2-hello-express.yml`). Not ticked yet: still needs to run on GitHub.
+- 2026-12-02: detour into EC2 + SSH (not in the roadmap) during Phase 0. Back to first S3/SQS/DynamoDB calls afterwards.
